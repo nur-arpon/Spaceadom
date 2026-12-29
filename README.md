@@ -2,7 +2,7 @@
 
 [![Get it from Microsoft](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9PNB2QDZK902)
 
-**Free.** No account, no ads, no analytics. Windows 10/11, x64 and ARM64.
+**Free.** No account, no ads. Windows 10/11, x64 and ARM64.
 
 Made by student developers. If it saves you time, [☕ buy me a coffee](https://ko-fi.com/nurifran). It keeps the updates coming.
 
@@ -191,7 +191,7 @@ step at a time as you slide (Copy / Paste and Track fire once per slide).
 
 **Does it get in the way of typing?** No. A tapped Space types a space. Only a held Space followed by a letter is a shortcut, and fast typing, where the next key lands within a fraction of a second, is always treated as text. You can tune that under Settings → Typing speed.
 
-**Is the source available?** No. Releases are signed for the updater, there is no account and no analytics, and [PRIVACY.md](PRIVACY.md) lists every file it writes and every request it makes.
+**Is the source available?** No. Releases are signed for the updater, there is no account, and [PRIVACY.md](PRIVACY.md) lists every file it writes and every request it makes.
 
 ---
 
@@ -228,9 +228,10 @@ step at a time as you slide (Copy / Paste and Track fire once per slide).
 ## Privacy
 
 Spaceadom's local files — your bindings and a debug log — stay on your own
-computer. Its only network activity is an optional crash report (one click to
-turn off) and, outside the Microsoft Store build, a daily check for a newer
-version. Neither ever contains what you type or what you've bound.
+computer. It sends a crash report when something breaks and an anonymous count
+once a day that the copy is in use (one switch turns both off) and, outside the
+Microsoft Store build, checks daily for a newer version. None of these contains
+your name, what you type or what you've bound.
 
 The full policy — exactly what each file and each network request contains,
 and how to delete everything — is

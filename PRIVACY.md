@@ -1,15 +1,16 @@
 # Privacy Policy — Spaceadom
 
-**Last updated: 5 September 2026 (version 1.0.100). Website section added 4 October 2026.**
+**Last updated: 30 December 2026 (version 1.0.156).**
 
 Spaceadom is a keyboard utility for Windows. To do its job it has to watch your
 keyboard, so it is reasonable to want a straight answer about what happens to
 what you type.
 
-**Spaceadom's network activity is exactly two things: a report when it crashes
-or hits an error, and a once-a-day check for a newer version of itself.**
-Neither one sends anything about what you type, what you have bound, or how
-you use the app. There are no accounts and no analytics. Everything else in
+**Three things run in the background: a report when Spaceadom crashes or hits
+an error, an anonymous count once a day that says "this copy is in use", and a
+once-a-day check for a newer version.** None of them sends your name, what you
+type, what you have bound, or which apps you open. There are no accounts.
+Everything else in
 this document concerns files kept on your own computer, which only you can
 read.
 
@@ -17,7 +18,9 @@ read.
 > Until version 1.0.81 this page said Spaceadom had no network code at all and
 > could not send anything anywhere. That was true then and it is not true now,
 > so the sentence is gone rather than softened. Version 1.0.82 added crash
-> reporting, and version 1.0.100 added the self-updater described below. The
+> reporting, version 1.0.100 added the self-updater, and version 1.0.156 added
+> the daily count, both described below. This page used to say "no analytics";
+> the daily count is a small form of it, so that sentence is gone too. The
 > sections that follow say exactly what each one sends and, where there is a
 > switch, how to turn it off.
 
@@ -42,6 +45,9 @@ fixed and a bug that stays.
 - The call stack — which of Spaceadom's functions were running at that moment.
 - Which version of Spaceadom, which version of Windows, and basic machine
   facts (processor architecture, amount of memory).
+- A rough location (country, region and city) that Sentry works out from the
+  internet connection the report came through. *(Added to this list on 30
+  December 2026; it was missing before.)*
 
 **What "an error" means precisely.** Three things, and nothing else:
 
@@ -81,6 +87,10 @@ bindings; the paths of the apps you have bound; your Windows username; your
 name or email address. Spaceadom explicitly turns off the option in Sentry's
 software that would attach a username or machine name to a report.
 
+*(Corrected 30 December 2026. Up to version 1.0.155, reports did include the PC's
+name, because Sentry's software added it separately from that option. From
+1.0.156 the name is replaced before anything is sent.)*
+
 Because an error can quote text that Spaceadom was working with when it failed,
 **every report is scrubbed before it is sent**: any Windows file path
 (`C:\Users\…`, `\\server\share`) becomes `<path>`, and any web address that is
@@ -98,9 +108,9 @@ all. That route is scrubbed as of this correction; the promise now describes
 what each route actually does.)*
 
 **How to switch it off.** Settings → the last switch, at the very bottom:
-**"Don't send logs."** Turn it on and nothing leaves your machine — no reports,
-no connections, nothing queued for later. It takes effect immediately; you do
-not need to restart Spaceadom.
+**"Don't send logs."** Turn it on and no report and no daily count leaves your
+machine, and nothing is queued for later. It takes effect immediately; you do
+not need to restart Spaceadom. (The update check below is separate.)
 
 It is off by default, which means reports are on by default. If you would
 rather it did not, the switch is one click and Spaceadom works exactly the same
@@ -109,6 +119,47 @@ either way.
 **Where to check this yourself:** `src-tauri/src/telemetry.rs`. The severity
 floor is the constant `SENTRY_MINIMUM_LEVEL` (set to `Error`), and the switch
 is the `SENDING_ENABLED` flag it checks before anything is sent.
+
+---
+
+## The daily count
+
+**What it is.** Since version 1.0.156, each copy of Spaceadom sends one small
+message a day while it is running.
+
+**Why.** Spaceadom is made by one person. The Microsoft Store and GitHub show
+how many times it was installed, not whether anyone still uses it.
+
+**What it contains:**
+
+- A random number made on your PC the first time. It is not built from your
+  name, your hardware or any account. It lets the same copy be counted once
+  instead of thirty times a month.
+- The version of Spaceadom.
+- The version of Windows and basic machine facts (processor type), the same
+  ones a crash report carries.
+- The country chosen in your Windows settings, such as "AU".
+- How it was installed: Store, `setup.exe`, `.msi` or portable.
+
+**What it never contains:** your name, your PC's name, your Windows username,
+your email address, what you type, your shortcuts, or the apps you open.
+
+**Where it goes.** To Sentry, the same service that receives crash reports, over
+an encrypted connection. As with any internet request, Sentry's servers see the
+IP address it came from. Sentry uses it to work out a rough location (country,
+region and city) and keeps that with the message, so the developer can see it.
+Spaceadom does not add the IP address or a location itself. Sentry
+deletes these messages after its normal storage period. They are used only to
+count how many copies are in use, and are not sold or given to anyone else.
+
+**How to switch it off.** The same switch as crash reports: Settings → **"Don't
+send logs."** That also deletes the random number from your PC. The first
+message goes out five minutes after Spaceadom starts.
+
+**To see it or have it removed:** the number is in
+`%APPDATA%\Spaceadom\daily-count.txt`. Send it through
+[Contact](#contact) below and the messages carrying it will be shown to you or
+deleted.
 
 ---
 
@@ -167,7 +218,7 @@ keystroke history anywhere in the program.
 
 ## What Spaceadom stores on your computer
 
-Three files, all on your machine only.
+These files, all on your machine only.
 
 ### `%APPDATA%\Spaceadom\config.json`
 
@@ -217,6 +268,11 @@ for keys that ran a shortcut. **It never records which key, or anything you
 typed.** Days older than 14 are dropped automatically, it never leaves your
 computer, and deleting the file simply starts it again from empty.
 
+### `%APPDATA%\Spaceadom\daily-count.txt` (since 1.0.156)
+
+Two lines: the random number and the time of the last daily count, both
+described above. Switching on "Don't send logs" deletes it.
+
 ### Backups
 
 `%LOCALAPPDATA%\SpaceadomBackups` holds automatic copies of `config.json` so
@@ -229,10 +285,10 @@ that a corrupted settings file can be recovered. Same contents as above, older.
 Only you, and anyone who can already use your Windows account. These are
 ordinary files in your user profile with no special permissions.
 
-None of these files is uploaded. Nothing in this section is shared. The one
-thing that does leave your machine is the crash and error report described at
-the top of this page, which is not built from these files — and even that stops
-completely when "Don't send logs" is switched on.
+None of these files is uploaded. What does leave your machine is the crash and
+error report and the daily count described at the top of this page. Of
+everything stored here, only the random number in `daily-count.txt` is part of
+them. Both stop completely when "Don't send logs" is switched on.
 
 **If you send a log file to the developer to report a bug**, you are choosing
 to share the contents described above. Please read it first if that matters to
@@ -261,7 +317,8 @@ straight there.
 ## Children
 
 Spaceadom is a general-purpose keyboard utility. It is not directed at
-children, and it collects no information from anyone, of any age.
+children. It collects nothing beyond the reports and the daily count described
+above, from anyone of any age.
 
 ---
 
@@ -323,7 +380,7 @@ interactive demos on the page run entirely in your browser; nothing you type
 into them is sent anywhere. You can block it with any content blocker, or
 with Google's [opt-out add-on](https://tools.google.com/dlpage/gaoptout).
 
-This applies to the website only. **The Spaceadom app contains no analytics**;
+This applies to the website only. **The Spaceadom app does not use Google Analytics**;
 everything it can send is described above.
 
 ---
@@ -352,7 +409,8 @@ your browser's.
 The claims above are checkable, which is the point of publishing the source:
 
 - **There are exactly two things in Spaceadom that talk to a network**: the
-  crash reporter (`sentry` crate, `src-tauri/src/telemetry.rs`) and the update
+  crash reporter (`sentry` crate, `src-tauri/src/telemetry.rs`), which also
+  carries the daily count (`src-tauri/src/daily_count.rs`), and the update
   checker (`src-tauri/src/updater.rs`, the `tauri-plugin-updater` crate).
   Between them they are the reason `reqwest`, `hyper` and `rustls` appear in
   the dependency tree, which they did not before 1.0.82. Nothing else in the
